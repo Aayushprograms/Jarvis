@@ -1,0 +1,57 @@
+from fastapi import APIRouter
+from pydantic import BaseModel
+import pyttsx3
+import asyncio
+
+router = APIRouter()
+
+# -------------------------
+# TTS ENGINE SETUP
+# -------------------------
+engine = pyttsx3.init()
+engine.setProperty("rate", 170)
+
+class SpeakRequest(BaseModel):
+    text: str
+
+
+# -------------------------
+# CORE SPEECH FUNCTION
+# -------------------------
+def speak_text(text: str):
+    try:
+        engine.say(text)
+        engine.runAndWait()
+        print("🔊 SPOKEN:", text)
+    except Exception as e:
+        print("❌ SPEECH ERROR:", e)
+
+
+# -------------------------
+# API ENDPOINT
+# -------------------------
+@router.post("/speak")
+async def speak(req: SpeakRequest):
+
+    print("=" * 50)
+    print("SPEAK REQUEST RECEIVED")
+    print("TEXT:", req.text)
+    print("=" * 50)
+
+    try:
+        # Run speech in background (NON-BLOCKING)
+        loop = asyncio.get_event_loop()
+        loop.run_in_executor(None, speak_text, req.text)
+
+        return {
+            "status": "speaking",
+            "text": req.text
+        }
+
+    except Exception as e:
+        print("SPEECH ERROR:", e)
+
+        return {
+            "status": "error",
+            "error": str(e)
+        }

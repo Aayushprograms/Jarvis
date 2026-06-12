@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #dff8ff;
+  background: #020711;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(29, 144, 255, 0.18), transparent 34%),
+    linear-gradient(135deg, #020711 0%, #051426 46%, #020711 100%);
+}
+
+button, input {
+  font: inherit;
+}
+
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(53, 216, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 216, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.scanline {
+  background: linear-gradient(180deg, transparent, rgba(53, 216, 255, 0.12), transparent);
+  animation: scan 4.8s linear infinite;
+}
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

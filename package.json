@@ -1,0 +1,36 @@
+{
+  "name": "jarvis-inspired-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Futuristic AI assistant desktop shell",
+  "main": "electron/main.js",
+  "scripts": {
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "electron:dev": "cross-env ELECTRON_START_URL=http://localhost:5173 electron .",
+    "electron:build": "electron-builder",
+    "dev": "concurrently \"npm:frontend:dev\" \"npm:electron:dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.jarvis.assistant",
+    "productName": "Jarvis Assistant",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "assets/**/*",
+      "sounds/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
