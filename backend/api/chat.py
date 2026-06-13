@@ -50,11 +50,17 @@ async def chat(request: ChatRequest):
             print("SCREENSHOT COMMAND DETECTED")
 
             try:
+
                 image_path = capture_screen()
 
+                ai_response = await complete_chat(
+                    "Describe everything visible in this screenshot.",
+                    image_path=image_path
+                )
+
                 return {
-                    "reply": f"Screenshot captured successfully: {image_path}",
-                    "response": f"Screenshot captured successfully: {image_path}",
+                    "reply": ai_response,
+                    "response": ai_response,
                     "image": image_path,
                     "mode": get_current_mode()
                 }

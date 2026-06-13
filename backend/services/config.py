@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4.1-mini"
     serper_api_key: str = ""
     ollama_host: str = "http://127.0.0.1:11434"
-    ollama_model: str = "llama3.2"
+    ollama_model: str = "llava"
     ollama_num_predict: int = 100
     ollama_temperature: float = 0.25
     ollama_keep_alive: str = "10m"

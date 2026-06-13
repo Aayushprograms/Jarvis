@@ -199,71 +199,69 @@ async def complete_chat(
                 "HISTORY LOAD ERROR:",
                 str(e)
             )
+        # ==================================
+        # SYSTEM MESSAGE
+        # ==================================
+
+        messages = [
+            {
+                "role": "system",
+                "content": (
+                    f"{SYSTEM_PROMPT}\n\n"
+                    f"CURRENT MODE:\n"
+                    f"{current_mode}\n\n"
+                    f"MODE INSTRUCTIONS:\n"
+                    f"{mode_prompt}\n\n"
+                    f"REALTIME CONTEXT:\n"
+                    f"{realtime_context}\n\n"
+                    f"RELEVANT MEMORY:\n"
+                    f"{memory_context}"
+                )
+            }
+        ]
+
+        messages.extend(history)
 
         # ==================================
-# SYSTEM MESSAGE
-# ==================================
+        # USER MESSAGE / IMAGE
+        # ==================================
 
-messages = [
-    {
-        "role": "system",
-        "content": (
-            f"{SYSTEM_PROMPT}\n\n"
-            f"CURRENT MODE:\n"
-            f"{current_mode}\n\n"
-            f"MODE INSTRUCTIONS:\n"
-            f"{mode_prompt}\n\n"
-            f"REALTIME CONTEXT:\n"
-            f"{realtime_context}\n\n"
-            f"RELEVANT MEMORY:\n"
-            f"{memory_context}"
+        if image_path:
+
+            image_base64 = image_to_base64(image_path)
+
+            messages.append(
+                {
+                    "role": "user",
+                    "content": message,
+                    "images": [image_base64]
+                }
+            )
+
+        else:
+
+            messages.append(
+                {
+                    "role": "user",
+                    "content": message
+                }
+            )
+
+        # ==================================
+        # OLLAMA CALL
+        # ==================================
+
+        response = await client.chat(
+            model=settings.ollama_model,
+            messages=messages,
+            options={
+                "num_predict": settings.ollama_num_predict,
+                "temperature": settings.ollama_temperature,
+            },
+            keep_alive=settings.ollama_keep_alive,
         )
-    }
-]
-
-messages.extend(history)
-
-# ==================================
-# USER MESSAGE / IMAGE
-# ==================================
-
-if image_path:
-
-    image_base64 = image_to_base64(image_path)
-
-    messages.append(
-        {
-            "role": "user",
-            "content": message,
-            "images": [image_base64]
-        }
-    )
-
-else:
-
-    messages.append(
-        {
-            "role": "user",
-            "content": message
-        }
-    )
-
-# ==================================
-# OLLAMA CALL
-# ==================================
-
-response = await client.chat(
-    model=settings.ollama_model,
-    messages=messages,
-    options={
-        "num_predict": settings.ollama_num_predict,
-        "temperature": settings.ollama_temperature,
-    },
-    keep_alive=settings.ollama_keep_alive,
-)
 
         return response["message"]["content"]
-
     except Exception as e:
 
         print(
